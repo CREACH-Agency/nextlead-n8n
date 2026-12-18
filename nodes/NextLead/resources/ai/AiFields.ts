@@ -93,6 +93,17 @@ const runFields: INodeProperties[] = [
 		default: 'fr',
 		description: 'Language the AI answers in',
 	},
+	{
+		displayName: 'Idempotency Key',
+		name: 'idempotencyKey',
+		type: 'string',
+		displayOptions: {
+			show: { operation: ['run'] },
+		},
+		default: '',
+		description:
+			'Runs sharing the same key are executed only once (use a stable ID from the trigger, such as a row or message ID). Leave empty to run the prompt once per workflow execution.',
+	},
 ];
 
 export const aiFields: INodeProperties[] = [...runFields];

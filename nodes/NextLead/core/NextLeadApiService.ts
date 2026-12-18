@@ -112,16 +112,19 @@ export class NextLeadApiService {
 	/**
 	 * Runs a natural language prompt through the NextLead AI agent and returns the
 	 * answer synchronously. The agent loop can run up to 5 minutes server-side, so
-	 * the request timeout is raised accordingly.
+	 * the request timeout is raised accordingly. The API requires an
+	 * `Idempotency-Key` header when `allow_mutations` is true (400 otherwise).
 	 */
 	async runAiPrompt(
 		context: IExecuteFunctions,
 		runData: IDataObject,
+		idempotencyKey: string,
 	): Promise<NextLeadApiResponse> {
 		return this.makeRequest(context, {
 			method: 'POST',
 			endpoint: '/api/v2/ai/run',
 			data: runData,
+			headers: { 'Idempotency-Key': idempotencyKey },
 			timeout: 300000,
 		});
 	}
